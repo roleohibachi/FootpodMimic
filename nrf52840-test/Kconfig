@@ -1,0 +1,5 @@
+source "Kconfig.zephyr"
+
+config FOOTPOD_USB_TEST
+    bool "Enable time-limited, explicit bench pulse commands over USB CDC"
+    default n

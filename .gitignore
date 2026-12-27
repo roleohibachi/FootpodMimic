@@ -1,0 +1,7 @@
+# Local device backups and generated firmware can contain device-specific data.
+original-firmware-backup.bin
+makerdiary-original-current.uf2
+nrf52840-test/builds/
+nrf52840-test/field-log/
+__pycache__/
+core

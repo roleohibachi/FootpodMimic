@@ -1,0 +1,17 @@
+/* Keep existing persistent pin configuration; do not program UICR. */
+&uicr {
+    /delete-property/ gpio-as-nreset;
+    /delete-property/ nfct-pins-as-gpios;
+};
+
+/ {
+    zephyr,user {
+        /* Edge pad P4, next to GND. Keep the reset button on P0.18 alone. */
+        hall-gpios = <&gpio0 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    };
+};
+
+/* Two 4 KiB pages inside the previously inspected application region. */
+&storage_partition {
+    reg = <0x000ab000 0x00002000>;
+};

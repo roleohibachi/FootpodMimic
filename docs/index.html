@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d38">
+  <title>FootpodMimic calibration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">FOOTPODMIMIC</p>
+    <h1>Calibrate your treadmill</h1>
+    <p class="intro">Set the distance the belt travels for each sensor pulse. The setting applies to both Bluetooth and ANT+.</p>
+    <section aria-labelledby="connect-heading">
+      <h2 id="connect-heading">1. Connect</h2>
+      <p>Turn on your treadmill sensor and keep your phone nearby. On Android, open this page in Chrome with Bluetooth enabled.</p>
+      <button id="connect" type="button">Connect sensor</button>
+      <p id="status" class="status" role="status" aria-live="polite">Not connected.</p>
+    </section>
+    <section aria-labelledby="calibrate-heading">
+      <h2 id="calibrate-heading">2. Set calibration</h2>
+      <div class="current">Current setting <strong id="current">—</strong><span>mm per pulse</span></div>
+      <form id="form">
+        <label for="value">New setting <span>100–2000 mm per pulse</span></label>
+        <div class="entry"><input id="value" type="number" inputmode="numeric" min="100" max="2000" step="1" required disabled><span>mm</span></div>
+        <button id="save" type="submit" disabled>Save calibration</button>
+      </form>
+      <p class="hint">A larger number reports a faster speed. The sensor keeps this setting when power is removed.</p>
+    </section>
+    <details>
+      <summary>How do I choose a value?</summary>
+      <p>Compare the sensor speed with a known belt speed. Multiply the current setting by the known speed, then divide by the sensor speed. Use the same units for both speeds.</p>
+      <p>For example, if the current setting is 686, the sensor reports 10.2 km/h and the actual belt speed is 10.0 km/h, the new setting is about 673 mm per pulse.</p>
+      <p>A measured belt distance is a better reference than an unverified treadmill display. Disconnect from fitness apps if the sensor cannot accept another connection.</p>
+    </details>
+    <footer>Uses Bluetooth directly. The sensor does not need Wi-Fi. <a href="https://github.com/roleohibachi/FootpodMimic">View the project</a></footer>
+  </main>
+</body>
+</html>
