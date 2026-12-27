@@ -7,6 +7,7 @@
   <title>FootpodMimic calibration</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script src="calculator.js" defer></script>
 </head>
 <body>
   <main>
@@ -33,6 +34,20 @@
       <summary>How do I choose a value?</summary>
       <p>Compare the sensor speed with a known belt speed. Multiply the current setting by the known speed, then divide by the sensor speed. Use the same units for both speeds.</p>
       <p>For example, if the current setting is 686, the sensor reports 10.2 km/h and the actual belt speed is 10.0 km/h, the new setting is about 673 mm per pulse.</p>
+      <div class="calculator">
+        <h3>Calculate a new setting</h3>
+        <label for="reading-type">Reading type</label>
+        <select id="reading-type">
+          <option value="speed">Speed</option>
+          <option value="pace">Pace</option>
+        </select>
+        <p id="reading-help">Use the same units for both speeds, such as km/h or mph.</p>
+        <label for="treadmill-reading">Treadmill display</label>
+        <input id="treadmill-reading" type="text" inputmode="decimal" placeholder="e.g. 10.0" autocomplete="off">
+        <label for="sensor-reading">Sensor reading</label>
+        <input id="sensor-reading" type="text" inputmode="decimal" placeholder="e.g. 10.2" autocomplete="off">
+        <p id="calculation-result" class="calculation-result" role="status" aria-live="polite">Connect the sensor and enter both readings to calculate a new setting.</p>
+      </div>
       <p>A measured belt distance is a better reference than an unverified treadmill display. Disconnect from fitness apps if the sensor cannot accept another connection.</p>
     </details>
     <footer>Uses Bluetooth directly. The sensor does not need Wi-Fi. <a href="https://github.com/roleohibachi/FootpodMimic">View the project</a></footer>
