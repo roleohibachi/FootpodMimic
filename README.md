@@ -6,7 +6,7 @@ The nRF52840 firmware sends belt speed and distance over BLE Running Speed and C
 
 ## Calibration
 
-The [calibration page](https://roleohibachi.github.io/FootpodMimic/) connects to the sensor with Web Bluetooth and saves millimeters per pulse. The sensor does not need Wi-Fi. Chrome on Android supports the page. iOS Safari does not currently support Web Bluetooth. The page's source is in [`docs/`](docs/).
+The [calibration page](https://roleohibachi.github.io/FootpodMimic/) connects to the sensor with Web Bluetooth and saves millimeters per pulse. The sensor does not need Wi-Fi. Chrome on Android supports the page. iOS Safari does not currently support Web Bluetooth. The page's source is in [`docs/`](docs/). Visit the page once while online and leave it open briefly to let it save its files; it can then be reopened offline in the same browser. Browser storage must remain available and the browser may remove cached files if storage is cleared or needed elsewhere.
 
 The default is 686 mm per pulse, derived from one comparison against the treadmill display. Verify it against a measured belt distance when practical. The value affects BLE and ANT+ speed and distance and persists across power cycles. Calibration can be changed by a nearby BLE client while the sensor is advertising, so use it in a trusted setting.
 

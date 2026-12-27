@@ -91,3 +91,10 @@ document.querySelector('#form').addEventListener('submit', async event => {
     controls();
   }
 });
+
+// The calibration page can then be reopened without an internet connection.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./service-worker.js').catch(error => {
+    console.warn('Offline support could not be enabled:', error);
+  });
+}
